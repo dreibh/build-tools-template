@@ -96,6 +96,9 @@ INSTALL(PROGRAMS    example-script1.versioned
         DESTINATION ${CMAKE_INSTALL_BINDIR}
         RENAME      example-script1)
 INSTALL(FILES example-script1.1  DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
+INSTALL(FILES       example-script1.bash-completion
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/bash-completion/completions
+        RENAME      example-script1)
 
 # ====== Example Script 2 ===================================================
 CONFIGURE_FILE(example-script2 example-script2.versioned @ONLY)

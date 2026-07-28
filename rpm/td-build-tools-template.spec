@@ -120,6 +120,7 @@ Build Tool.
 
 %files example-scripts
 %{_bindir}/example-script1
+%{_datadir}/bash-completion/completions/example-script1
 %{_bindir}/example-script2
 %{_mandir}/man1/example-script1.1.gz
 %{_mandir}/man1/example-script2.1.gz
