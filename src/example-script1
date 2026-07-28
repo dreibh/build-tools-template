@@ -89,7 +89,7 @@ eval set -- "${options}"
 count=1
 while [ $# -gt 0 ] ; do
    case "$1" in
-      -C | --count)
+      -c | --count)
          count="$2"
          if [[ ! "${count}" =~ ^[0-9]+$ ]] ; then
             eval_gettext >&2 "ERROR: Invalid value \${count} for count!"
