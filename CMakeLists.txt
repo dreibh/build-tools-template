@@ -141,19 +141,20 @@ IF (WITH_I18N)
    ELSE()
       MESSAGE(FATAL_ERROR
             "Cannot find Internationalization (i18n) support! Try:\n"
-            " * Ubuntu/Debian: sudo apt install -y libc6-dev\n"
+            " * Ubuntu/Debian: sudo apt install -y gettext libc6-dev\n"
             " * Fedora:        sudo dnf install -y gettext-devel\n"
-            " * SuSE:          sudo zypper install -y gettext-devel\n"
+            " * OpenSUSE:      sudo zypper install -y gettext-devel\n"
             " * Alpine:        sudo apk add gettext-dev\n"
             " * FreeBSD:       sudo pkg install -y gettext\n"
             " * NetBSD:        sudo pkgin -y install gettext\n"
             " * OpenBSD:       sudo pkg_add gettext-runtime gettext-tools\n"
+            " * Solaris:       sudo pkg install gnu-gettext\n"
             " * Apple:         brew install gettext")
    ENDIF()
 
-   FIND_PROGRAM(XGETTEXT xgettext HINTS /usr/pkg/bin /opt/homebrew/opt/gettext/bin /usr/local/opt/gettext/bin)
-   FIND_PROGRAM(MSGMERGE msgmerge HINTS /usr/pkg/bin /opt/homebrew/opt/gettext/bin /usr/local/opt/gettext/bin)
-   FIND_PROGRAM(MSGFMT   msgfmt   HINTS /usr/pkg/bin /opt/homebrew/opt/gettext/bin /usr/local/opt/gettext/bin)
+   FIND_PROGRAM(XGETTEXT xgettext HINTS /usr/pkg/bin /usr/gnu/bin /opt/homebrew/opt/gettext/bin /usr/local/opt/gettext/bin)
+   FIND_PROGRAM(MSGMERGE msgmerge HINTS /usr/pkg/bin /usr/gnu/bin /opt/homebrew/opt/gettext/bin /usr/local/opt/gettext/bin)
+   FIND_PROGRAM(MSGFMT   msgfmt   HINTS /usr/pkg/bin /usr/gnu/bin /opt/homebrew/opt/gettext/bin /usr/local/opt/gettext/bin)
 
    IF (XGETTEXT AND MSGMERGE AND MSGFMT)
       MESSAGE(STATUS "GNU gettext support found:")
@@ -185,13 +186,14 @@ IF (WITH_I18N)
        (MSGFMT_VERSION   VERSION_LESS ${GETTEXT_MIN_VERSION}))
       MESSAGE(FATAL_ERROR
               "Cannot find gettext tools >= ${GETTEXT_MIN_VERSION}! Try:\n"
-              " * Ubuntu/Debian: sudo apt install -y gettext\n"
-              " * Fedora:        sudo dnf install -y gettext\n"
-              " * SuSE:          sudo zypper install -y gettext\n"
+              " * Ubuntu/Debian: sudo apt install -y gettext libc6-dev\n"
+              " * Fedora:        sudo dnf install -y gettext-devel\n"
+              " * OpenSUSE:      sudo zypper install -y gettext-devel\n"
               " * Alpine:        sudo apk add gettext-dev\n"
-              " * FreeBSD:       sudo pkg install -y gettext-tools\n"
-              " * NetBSD:        sudo pkgin -y install gettext-tools\n"
-              " * OpenBSD:       sudo pkg_add gettext-tools\n"
+              " * FreeBSD:       sudo pkg install -y gettext\n"
+              " * NetBSD:        sudo pkgin -y install gettext\n"
+              " * OpenBSD:       sudo pkg_add gettext-runtime gettext-tools\n"
+              " * Solaris:       sudo pkg install gnu-gettext\n"
               " * Apple:         brew install gettext")
    ENDIF()
 
