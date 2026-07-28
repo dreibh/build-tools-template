@@ -27,23 +27,50 @@
 .\" ###### Synopsis #########################################################
 .Sh SYNOPSIS
 .Nm example-script1
-.Op Fl Fl version | Fl v
+.Op Fl c Ar value | Fl Fl count Ar value
+.Nm example-script1
+.Op Fl h | Fl Fl help
+.Nm example-script1
+.Op Fl v | Fl Fl version
 .\" ###### Description ######################################################
 .Sh DESCRIPTION
 This is a simple example program, written in Bash shell script.
-It supports i18n with gettext.
+It supports i18n with gettext, as well as enhanced getopt parameter parsing.
 .Pp
-.\" .\" ###### Arguments ########################################################
-.\" .Sh ARGUMENTS
-.\" The following options are available:
-.\" .Bl -tag -width indent
-.\" .It Fl Fl version | Fl v
-.\" Just prints package version and exists.
-.\" .El
+.\" ###### Arguments ########################################################
+.Sh ARGUMENTS
+The following options are available:
+.Bl -tag -width indent
+.It Fl c Ar value | Fl Fl count Ar value
+Prints the example text the given number of times. Default: 1.
+.It Fl h | Fl Fl help
+Prints the program's command\-line parameters and exits.
+.It Fl v | Fl Fl version
+Prints the program version and exits.
+.El
 .\" ###### Examples #########################################################
 .Sh EXAMPLES
 .Bl -tag -width indent
 .It example-script1
-.It LC_ALL=de_DE.UTF-8 example-script1
+.It example-script1
 .It LC_ALL=nb_NO.UTF-8 example-script1
+.It LC_ALL=nb_NO.UTF-8 example-script1 --count 3
+.It LC_ALL=de_DE.UTF-8 example-script1 -c 10
+.It example-script1 --version
+.It example-script1 -v
+.It example-script1 --help
+.It example-script1 -h
 .El
+.\" ###### See also #########################################################
+.Sh SEE ALSO
+.Xr example-script2 1 ,
+.Xr example-program1 1 ,
+.Xr example-program2 1
+.\" ###### Notes ############################################################
+.Sh NOTES
+This program is part of Build\-Tools. The latest version of Build\-Tools can be found on the System\-Tools Homepage at
+.Lk https://www.nntb.no/\(tidreibh/build\-tools/ "Build\-Tools Homepage" .
+.\" ###### Authors ##########################################################
+.Sh AUTHORS
+Thomas Dreibholz,
+.Lk https://www.nntb.no/\(tidreibh "Homepage"

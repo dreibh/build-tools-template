@@ -21,6 +21,24 @@
 set -eu
 
 
+# ###### Usage ##############################################################
+usage () {
+   local exitCode="$1"
+   echo >&2 "$(gettext "Usage:") $0 [-c|--count value] [-h|--help] [-v|--version]"
+   exit "${exitCode}"
+}
+
+
+# ###### Version ############################################################
+version () {
+   echo "System-Info @BUILD_MAJOR@.@BUILD_MINOR@.@BUILD_PATCH@"
+   exit 0
+}
+
+
+
+# ###### Main program #######################################################
+
 # ====== Initialise i18n ====================================================
 export TEXTDOMAIN="example-script1"
 [[ "@CMAKE_INSTALL_FULL_DATADIR@" != @* ]] && export TEXTDOMAINDIR="@CMAKE_INSTALL_FULL_DATADIR@/locale"
@@ -28,6 +46,85 @@ export TEXTDOMAIN="example-script1"
 # shellcheck disable=SC1091
 . gettext.sh
 
+
+# ====== Handle arguments ===================================================
+if (( BASH_VERSINFO[0] < 4 )) || (( (BASH_VERSINFO[0] == 4) && (BASH_VERSINFO[1] < 4) )) ; then
+   eval_gettext >&2 "ERROR: Bash 4.4 or higher is required, but Bash \${BASH_VERSINFO[0]}.\${BASH_VERSINFO[1]} is installed!"
+   echo >&2
+   exit 1
+fi
+UNAME="$(uname)"
+case "${UNAME}" in
+   FreeBSD)
+      GETOPT="$(PATH="/usr/local/bin:${PATH}" command -v getopt || true)"
+      ;;
+   NetBSD)
+      GETOPT="$(PATH="/usr/pkg/bin:${PATH}" command -v getopt || true)"
+      ;;
+   OpenBSD)
+      GETOPT="$(command -v gnugetopt || true)"
+      ;;
+   SunOS)
+      GETOPT="$(PATH="/usr/gnu/bin:${PATH}" command -v getopt || true)"
+      ;;
+   Darwin)
+      GETOPT="$(env PATH="/opt/homebrew/opt/gnu-getopt/bin:${PATH}" command -v getopt || true)"
+      ;;
+   *)
+      GETOPT="$(command -v getopt || true)"
+      ;;
+esac
+if "${GETOPT}" -T >/dev/null 2>&1 || [[ $? -ne 4 ]]; then
+   gettext >&2 "ERROR: Enhanced/GNU getopt is required!"
+   echo >&2
+   exit 1
+fi
+options="$(${GETOPT} -o c:hv --long count:,help,version -a -- "$@")"
+# shellcheck disable=SC2181
+if [[ $? -ne 0 ]]; then
+   usage 1
+fi
+eval set -- "${options}"
+
+count=1
+while [ $# -gt 0 ] ; do
+   case "$1" in
+      -C | --count)
+         count="$2"
+         if [[ ! "${count}" =~ ^[0-9]+$ ]] ; then
+            eval_gettext >&2 "ERROR: Invalid value \${count} for count!"
+            echo >&2
+            exit 1
+         fi
+         shift
+         ;;
+      -h | --help)
+         usage 0
+         ;;
+      -v | --version)
+         version
+         ;;
+      --)
+         shift
+         break
+         ;;
+      *)
+         # This should not happen: wrong getopt parameters, or missing case?
+         echo >&2 "INTERNAL ERROR: Unhandled option $1!"
+         exit 1
+         ;;
+  esac
+  shift
+done
+if [ $# -ne 0 ] ; then
+   usage 1
+fi
+
+
 #  ====== Hello World! ======================================================
-gettext "This is a test!"
-echo ""
+i=0
+while [ $i -lt "${count}" ] ; do
+   gettext "This is a test!"
+   echo ""
+   i=$((i + 1))
+done
