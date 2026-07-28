@@ -24,7 +24,8 @@ import gettext
 
 # ====== Initialise i18n ====================================================
 gettext.textdomain('example-script2')
-# gettext.textdomain('example-script2', '...')   # Default: "/usr/share/locale"
+if '@CMAKE_INSTALL_FULL_DATADIR@'[0:1] != '@':
+   gettext.bindtextdomain('example-script2', '@CMAKE_INSTALL_FULL_DATADIR@/locale')
 
 #  ====== Hello World! ======================================================
 print(gettext.gettext('This is a test!'))

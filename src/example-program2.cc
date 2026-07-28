@@ -32,7 +32,7 @@ int main(int argc, char** argv)
    if(setlocale(LC_ALL, "") == NULL) {
       setlocale(LC_ALL, "C.UTF-8");   // "C" should exist on all systems!
    }
-   bindtextdomain("example-program2", NULL);
+   bindtextdomain("example-program2", EXAMPLE_LOCALEDIR);
    textdomain("example-program2");
 
    // ====== Handle arguments ===============================================

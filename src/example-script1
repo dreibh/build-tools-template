@@ -23,7 +23,7 @@ set -eu
 
 # ====== Initialise i18n ====================================================
 export TEXTDOMAIN="example-script1"
-# export TEXTDOMAINDIR="${PWD}/locale"   # Default: "/usr/share/locale"
+[[ "@CMAKE_INSTALL_FULL_DATADIR@" != @* ]] && export TEXTDOMAINDIR="@CMAKE_INSTALL_FULL_DATADIR@/locale"
 
 # shellcheck disable=SC1091
 . gettext.sh

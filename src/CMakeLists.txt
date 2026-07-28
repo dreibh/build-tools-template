@@ -91,11 +91,17 @@ INSTALL(FILES       example-program2.bash-completion
         RENAME      example-program2)
 
 # ====== Example Script 1 ===================================================
-INSTALL(PROGRAMS example-script1 DESTINATION ${CMAKE_INSTALL_BINDIR})
+CONFIGURE_FILE(example-script1 example-script1.versioned @ONLY)
+INSTALL(PROGRAMS    example-script1.versioned
+        DESTINATION ${CMAKE_INSTALL_BINDIR}
+        RENAME      example-script1)
 INSTALL(FILES example-script1.1  DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
 
 # ====== Example Script 2 ===================================================
-INSTALL(PROGRAMS example-script2 DESTINATION ${CMAKE_INSTALL_BINDIR})
+CONFIGURE_FILE(example-script2 example-script2.versioned @ONLY)
+INSTALL(PROGRAMS    example-script2.versioned
+        DESTINATION ${CMAKE_INSTALL_BINDIR}
+        RENAME      example-script2)
 INSTALL(FILES example-script2.1  DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
 
 
