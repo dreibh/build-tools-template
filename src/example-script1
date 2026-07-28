@@ -49,7 +49,7 @@ export TEXTDOMAIN="example-script1"
 
 # ====== Handle arguments ===================================================
 if (( BASH_VERSINFO[0] < 4 )) || (( (BASH_VERSINFO[0] == 4) && (BASH_VERSINFO[1] < 4) )) ; then
-   eval_gettext >&2 "ERROR: Bash 4.4 or higher is required, but Bash \${BASH_VERSINFO[0]}.\${BASH_VERSINFO[1]} is installed!"
+   gettext >&2 "ERROR: Bash 4.4 or higher is required!"
    echo >&2
    exit 1
 fi
@@ -92,7 +92,7 @@ while [ $# -gt 0 ] ; do
       -c | --count)
          count="$2"
          if [[ ! "${count}" =~ ^[0-9]+$ ]] ; then
-            eval_gettext >&2 "ERROR: Invalid value \${count} for count!"
+            eval_gettext >&2 "ERROR: Invalid value \${count} for -c|--count parameter!"
             echo >&2
             exit 1
          fi

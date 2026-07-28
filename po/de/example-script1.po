@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \"td-build-tools-template\" \"0.0.0~alpha1\"\n"
 "Report-Msgid-Bugs-To: \"https://github.com/dreibh/build-tools-template/issues\"\n"
-"POT-Creation-Date: 2026-06-11 11:03+0200\n"
+"POT-Creation-Date: 2026-07-28 14:20+0200\n"
 "PO-Revision-Date: 2024-10-13 18:35+0200\n"
 "Last-Translator: Thomas Dreibholz <thomas.dreibholz@gmail.com>\n"
 "Language-Team:\n"
@@ -33,6 +33,23 @@ msgstr ""
 "X-Language: de\n"
 "X-Source-Language: en_GB\n"
 
-#: src/example-script1:32
+#: src/example-script1:27
+msgid "Usage:"
+msgstr "Aufruf:"
+
+#: src/example-script1:52
+msgid "ERROR: Bash 4.4 or higher is required!"
+msgstr "FEHLER: Bash 4.4 oder höher ist erforderlich!"
+
+#: src/example-script1:78
+msgid "ERROR: Enhanced/GNU getopt is required!"
+msgstr "FEHLER: Enhanced/GNU getopt ist erforderlich!"
+
+#: src/example-script1:95
+#, sh-format
+msgid "ERROR: Invalid value ${count} for -c|--count parameter!"
+msgstr "FEHLER: Ungültiger Wert ${count} für den Parameter -c|--count!"
+
+#: src/example-script1:127
 msgid "This is a test!"
 msgstr "Dies ist ein Test!"
