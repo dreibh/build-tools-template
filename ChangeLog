@@ -1,8 +1,118 @@
+commit 5a7f6f7ab013ab6f4afa21909fe2bfb633b956a4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Jul 28 14:52:44 2026 +0200
+
+    Improved CMakeLists.txt.
+
+commit b5a7a4accd47a70afdb42b263cdfa1da1847cb66
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Jul 28 14:22:18 2026 +0200
+
+    Some clean-ups.
+
+commit b16bcfd870eccb420049199372f2acca7cd3f9c0
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Jul 28 13:55:36 2026 +0200
+
+    Parameter handling fix.
+
+commit a541baba55c45e6d94e69faa556ced560db2f055
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Jul 28 13:54:06 2026 +0200
+
+    Added shell completion for example script.
+
+commit 674a5e4aee4644ad24eac98f5fbea8d4a0d22f5b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Jul 28 13:52:18 2026 +0200
+
+    Improved manpages.
+
+commit bf4310bc8762a67bb5be0fa04bad2ef02ecfd2bb
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Jul 28 13:46:29 2026 +0200
+
+    Improved example script.
+
+commit 4bfdd978eadad658f19976e7f1e87e0f830562ce
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Jul 28 13:32:14 2026 +0200
+
+    I18N configuration improvements.
+
+commit 141ddeb459060f0c66f23c98f6f8e00b994cb953
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Jul 18 16:44:22 2026 +0200
+
+    Updated build helper script.
+
+commit e8286b85b7b3f2105ab3f8cfadd3ad06efb1a39b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Jul 18 15:26:55 2026 +0200
+
+    Further NetBSD improvements in CMakeLists.txt.
+
+commit 8fabc3649395096cfa48197e593a96aa0d913a82
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Jul 18 15:13:14 2026 +0200
+
+    Updated build helper script.
+
+commit 57ae7c69c8390f02cc5d15e43afda9c62bece494
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Jun 19 14:33:39 2026 +0200
+
+    Minor RPM spec clean-up.
+
+commit 789ca82d4a33973cde02a77345ac3f318b0d5c2c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Jun 18 12:01:39 2026 +0200
+
+    Further RPM spec improvement.
+
+commit f74f2d3538175f555254440f4b383d6f4ab75f8b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Jun 18 11:55:03 2026 +0200
+
+    Properly handling .mo files in RPM spec now.
+
+commit 15cd2e610e34181cf00f76bcb9373b197bc3e362
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Jun 18 11:44:47 2026 +0200
+
+    Improved RPM spec.
+
+commit d5c9b67dba6453d7ccc2da625abded02fb975c75
+Merge: aefdb06 94d9dca
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Jun 12 18:27:40 2026 +0200
+
+    Merge branch 'master' of github.com:dreibh/build-tools-template
+
+commit aefdb064a8d8e061f939e4ddd549ac4a4d0c1ed3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Jun 12 18:24:52 2026 +0200
+
+    New release td-build-tools-template-0.1.3.
+
+commit 94d9dca9db1cf67fdd1475bbec64f8a28997097c
+Merge: 7024b5b 2b9f983
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Jun 11 18:29:59 2026 +0200
+
+    Merge branch 'master' of https://github.com/dreibh/build-tools-template
+
 commit 2b9f983eda46fddd30e3e96cace4f229b25ccfae
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Thu Jun 11 18:29:03 2026 +0200
 
     Updated build helper script.
+
+commit 7024b5bca0eba47071f67600cac2d86f2df1bf1c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Jun 11 18:27:00 2026 +0200
+
+    FreeBSD build fix.
 
 commit 1d00a47911ebb80cefceaefbcccc6ce95cd1cec6
 Author: Thomas Dreibholz <dreibh@simula.no>

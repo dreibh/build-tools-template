@@ -1,5 +1,5 @@
 PORTNAME=	td-build-tools-template
-DISTVERSION=	0.1.3
+DISTVERSION=	0.1.4
 CATEGORIES=	devel
 MASTER_SITES=	https://www.nntb.no/~dreibh/build-tools/download/
 

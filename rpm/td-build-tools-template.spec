@@ -1,5 +1,5 @@
 Name: td-build-tools-template
-Version: 0.1.3
+Version: 0.1.4
 Release: 1
 Summary: Build tools example
 Group: Applications/System
@@ -130,6 +130,8 @@ Build Tool.
 
 
 %changelog
+* Fri Jul 31 2026 Thomas Dreibholz <thomas.dreibholz@gmail.com> - 0.1.4-1
+- New upstream release.
 * Fri Jun 12 2026 Thomas Dreibholz <thomas.dreibholz@gmail.com> - 0.1.3-1
 - New upstream release.
 * Sat Apr 25 2026 Thomas Dreibholz <thomas.dreibholz@gmail.com> - 0.1.2-1
