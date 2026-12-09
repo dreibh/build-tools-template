@@ -52,8 +52,8 @@ FOREACH(TYPE shared;static)
         (("${TYPE}" STREQUAL "shared") AND (WITH_SHARED_LIBRARIES)) )
       SET_TARGET_PROPERTIES(libexamplelibrary-${TYPE} PROPERTIES
          OUTPUT_NAME examplelibrary
-         VERSION     ${BUILD_VERSION}
-         SOVERSION   ${BUILD_MAJOR})
+         VERSION     ${PROJECT_VERSION}
+         SOVERSION   ${PROJECT_VERSION_MAJOR})
       # TARGET_LINK_LIBRARIES (libexamplelibrary-${TYPE} ...)
       INSTALL(TARGETS libexamplelibrary-${TYPE} DESTINATION ${CMAKE_INSTALL_LIBDIR})
    ENDIF()

@@ -32,13 +32,13 @@ int main(int argc, char** argv)
    if(setlocale(LC_ALL, "") == NULL) {
       setlocale(LC_ALL, "C.UTF-8");   // "C" should exist on all systems!
    }
-   bindtextdomain("example-program1", EXAMPLE_LOCALEDIR);
+   bindtextdomain("example-program1", PROJECT_LOCALEDIR);
    textdomain("example-program1");
 
    // ====== Handle arguments ===============================================
    for(int i = 1; i < argc; i++) {
       if( (!(strcmp(argv[i], "-v"))) || (!(strcmp(argv[i], "--version"))) ) {
-         puts(EXAMPLE_PACKAGE);
+         puts(PROJECT_PACKAGE);
          return 0;
       }
       else {

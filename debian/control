@@ -1,13 +1,11 @@
 Source: td-build-tools-template
 Section: utils
-Priority: optional
 Maintainer: Thomas Dreibholz <thomas.dreibholz@gmail.com>
 Homepage: https://www.nntb.no/~dreibh/build-tools-template/
 Build-Depends: cmake,
                debhelper-compat (= 13),
                gettext
 Standards-Version: 4.7.4
-Rules-Requires-Root: no
 
 Package: libexamplelibrary0
 Section: libs
