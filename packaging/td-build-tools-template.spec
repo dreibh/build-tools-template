@@ -1,5 +1,5 @@
 Name: td-build-tools-template
-Version: 0.1.4
+Version: 0.1.5~alpha0
 Release: 1
 Summary: Build tools example
 Group: Applications/System

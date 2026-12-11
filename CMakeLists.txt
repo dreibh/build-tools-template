@@ -1,5 +1,5 @@
 # Build Tools Template
-# Copyright (C) 2024-2026 by Thomas Dreibholz
+# Copyright (C) 2024-2027 by Thomas Dreibholz
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -22,7 +22,7 @@ ENABLE_LANGUAGE(CXX)
 
 SET(BUILD_MAJOR "0")
 SET(BUILD_MINOR "1")
-SET(BUILD_PATCH "4")
+SET(BUILD_PATCH "5~alpha0")
 SET(BUILD_VERSION ${BUILD_MAJOR}.${BUILD_MINOR}.${BUILD_PATCH})
 STRING(REGEX MATCH "^[0-9]+(\\.[0-9]+)?(\\.[0-9]+)?(\\.[0-9]+)?" CMAKE_COMPAT_VERSION "${BUILD_MAJOR}.${BUILD_MINOR}.${BUILD_PATCH}")
 PROJECT(td-build-tools-template
@@ -31,7 +31,7 @@ PROJECT(td-build-tools-template
         HOMEPAGE_URL "https://www.nntb.no/~dreibh/build-tools-template")
 SET(PROJECT_SOURCE_URL     "https://github.com/dreibh/build-tools-template")
 SET(PROJECT_BUGTRACKER_URL "https://github.com/dreibh/build-tools-template/issues")
-SET(PROJECT_COPYRIGHT      "Copyright (C) 2024-2026 by Thomas Dreibholz")
+SET(PROJECT_COPYRIGHT      "Copyright (C) 2024-2027 by Thomas Dreibholz")
 
 
 #############################################################################
@@ -68,6 +68,7 @@ LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/${CMAKE_PROJECT_NA
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "\\\\.make$|\\\\.log$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/CMakeCache\\\\.txt$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/(CMakeFiles|CMakeScripts|_CPack_Packages)/")
+LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/LC_MESSAGES/|\\\\.pot$|\\\\.merged\\\\.po$|\\\\.g?mo$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/package-version\\\\.h$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/packaging\\\\.conf$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/(po.*/|src.*/|)Makefile$")
