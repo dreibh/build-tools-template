@@ -1,4 +1,4 @@
-.\" Build Tool Example Script
+.\" Build Tools Template Example Script
 .\" Copyright (C) 2024-2027 by Thomas Dreibholz
 .\"
 .\" This program is free software: you can redistribute it and/or modify
@@ -17,60 +17,80 @@
 .\" Contact: thomas.dreibholz@gmail.com
 .\"
 .\" ###### Setup ############################################################
-.Dd July 28, 2026
-.Dt example-script1 1
-.Os example-script1
+.Dd December 12, 2026
+.Dt EXAMPLE-SCRIPT1 1
+.Os
 .\" ###### Name #############################################################
 .Sh NAME
 .Nm example-script1
-.Nd An example script
+.Nd simple Bash example script with gettext internationalization
 .\" ###### Synopsis #########################################################
 .Sh SYNOPSIS
 .Nm example-script1
-.Op Fl c Ar value | Fl Fl count Ar value
+.Op Fl c Ar value | Fl -count Ar value
 .Nm example-script1
-.Op Fl h | Fl Fl help
+.Op Fl h | Fl -help
 .Nm example-script1
-.Op Fl v | Fl Fl version
+.Op Fl v | Fl -version
 .\" ###### Description ######################################################
 .Sh DESCRIPTION
-This is a simple example program, written in Bash shell script.
-It supports i18n with gettext, as well as enhanced getopt parameter parsing.
-.Pp
-.\" ###### Arguments ########################################################
-.Sh ARGUMENTS
-The following options are available:
-.Bl -tag -width indent
-.It Fl c Ar value | Fl Fl count Ar value
-Prints the example text the given number of times. Default: 1.
-.It Fl h | Fl Fl help
-Prints the program's command\-line parameters and exits.
-.It Fl v | Fl Fl version
-Prints the program version and exits.
+.Nm
+is a simple example script written in
+.Xr bash 1
+demonstrating GNU
+.Xr gettext 1
+internationalization and enhanced
+.Xr getopt 1
+command-line option parsing.
+.\" ###### Options ##########################################################
+.Sh OPTIONS
+The following options are supported:
+.Bl -tag -width 4n
+.It Fl c Ar value , Fl -count Ar value
+Print the example message the given non-negative number of times
+.Pq default: Ql 1 .
+.It Fl h , Fl -help
+Print command-line usage information and exit.
+.It Fl v , Fl -version
+Print the program version and exit.
 .El
+.\" ###### Exit status ######################################################
+.Sh EXIT STATUS
+The
+.Nm
+script exits with 0 on success, and >0 in case of an error.
 .\" ###### Examples #########################################################
 .Sh EXAMPLES
-.Bl -tag -width indent
-.It example-script1
-.It example-script1
-.It LC_ALL=nb_NO.UTF-8 example-script1
-.It LC_ALL=nb_NO.UTF-8 example-script1 --count 3
-.It LC_ALL=de_DE.UTF-8 example-script1 -c 10
-.It example-script1 --version
-.It example-script1 -v
-.It example-script1 --help
-.It example-script1 -h
-.El
+Run
+.Nm
+with the default repeat count in the active locale:
+.Pp
+.Dl $ example-script1
+.Pp
+Run
+.Nm
+under Norwegian Bokm\(oal or German locales with custom repeat counts:
+.Pp
+.Dl $ LC_ALL=nb_NO.UTF-8 example-script1 --count 3
+.Dl $ LC_ALL=de_DE.UTF-8 example-script1 -c 10
+.Pp
+Display command-line usage or program version:
+.Pp
+.Dl $ example-script1 --help
+.Dl $ example-script1 --version
 .\" ###### See also #########################################################
 .Sh SEE ALSO
-.Xr example-script2 1 ,
+.Xr bash 1 ,
 .Xr example-program1 1 ,
-.Xr example-program2 1
+.Xr example-program2 1 ,
+.Xr example-script2 1 ,
+.Xr getopt 1 ,
+.Xr gettext 1
 .\" ###### Notes ############################################################
 .Sh NOTES
-This program is part of Build\-Tools. The latest version of Build\-Tools can be found on the System\-Tools Homepage at
-.Lk https://www.nntb.no/\(tidreibh/build\-tools/ "Build\-Tools Homepage" .
+This program is part of Build-Tools-Template.
+The latest version of Build-Tools-Template can be found at the
+.Lk https://www.nntb.no/\(tidreibh/build-tools-template/ "Build-Tools-Template Homepage" .
 .\" ###### Authors ##########################################################
 .Sh AUTHORS
-Thomas Dreibholz,
-.Lk https://www.nntb.no/\(tidreibh "Homepage"
+.An Thomas Dreibholz Aq Mt thomas.dreibholz@gmail.com

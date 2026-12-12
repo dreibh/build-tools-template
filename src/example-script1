@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build Tool Template Example Script
+# Build Tools Template Example Script
 # Copyright (C) 2024-2027 by Thomas Dreibholz
 #
 # This program is free software: you can redistribute it and/or modify
@@ -18,22 +18,64 @@
 # Contact: thomas.dreibholz@gmail.com
 
 # Bash options:
-set -eu
-
-
-# ###### Usage ##############################################################
-usage () {
-   local exitCode="$1"
-   echo >&2 "$(gettext "Usage:") $0 [-c|--count value] [-h|--help] [-v|--version]"
-   exit "${exitCode}"
-}
+set -euo pipefail
 
 
 # ###### Version ############################################################
 version () {
-   echo "System-Info @PROJECT_VERSION_MAJOR@.@PROJECT_VERSION_MINOR@.@PROJECT_VERSION_PATCH@"
+   echo "example-script1 @BUILD_MAJOR@.@BUILD_MINOR@.@BUILD_PATCH@"
    exit 0
 }
+
+
+# ------ BEGIN-OF-USAGE-BLOCK ------
+# ###### Usage ##############################################################
+usage () {
+   local program="$1"
+   local exitCode="$2"
+   local header=$'\x1b[4m'
+   local cmd=$'\x1b[1m'
+   local opt=$'\x1b[1m'
+   local arg=$'\x1b[4m'
+   local syn=$'\x1b[1m'
+   local reset=$'\x1b[0m'
+   local progname="${program##*/}"
+   local manpage="${cmd}${progname%.*}${reset}"
+
+   # TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+   local rtl=0
+   if [ "$(gettext "LTR")" = "RTL" ] ; then
+      rtl=1
+   fi
+   local homepage=$'[\x1b[1m\x1b]8;;@PROJECT_HOMEPAGE_URL@\a@PROJECT_HOMEPAGE_URL@\a\x1b]8;;\a\x1b[0m]'
+   local repository=$'[\x1b[1m\x1b]8;;@PROJECT_SOURCE_URL@\a@PROJECT_SOURCE_URL@\a\x1b]8;;\a\x1b[0m]'
+   if [ "${rtl}" -eq 1 ] ; then
+      homepage=$'\xe2\x80\x8e'"${homepage}"$'\xe2\x80\x8f'
+      repository=$'\xe2\x80\x8e'"${repository}"$'\xe2\x80\x8f'
+   fi
+
+   local usageHeader
+   # TRANSLATORS: Command-line syntax message prefix:
+   # "Usage: <program> [options]".
+   usageHeader="$(gettext "Usage:")"
+   cat >&2 <<EOF
+${header}${usageHeader}${reset}
+${cmd}${program}${reset}
+	${syn}[${reset}${opt}-c${reset} ${arg}value${reset} ${syn}|${reset} ${opt}--count${reset} ${arg}value${reset}${syn}]${reset}
+${cmd}${program}${reset}
+	${syn}[${reset}${opt}-h${reset} ${syn}|${reset} ${opt}--help${reset}${syn}]${reset}
+${cmd}${program}${reset}
+	${syn}[${reset}${opt}-v${reset} ${syn}|${reset} ${opt}--version${reset}${syn}]${reset}
+
+EOF
+   # shellcheck disable=SC2059
+   # TRANSLATORS: Informational message at the end of usage:
+   # 1st %s = manpage name, 2nd %s = documentation URL, 3rd %s = repository URL
+   printf >&2 "$(gettext "For further information, see the man page for %s, read the documentation at %s, examine the source code at %s, or consult your favourite LLM.")\n" \
+      "${manpage}" "${homepage}" "${repository}"
+   exit "${exitCode}"
+}
+# ------ END-OF-USAGE-BLOCK ------
 
 
 
@@ -41,18 +83,41 @@ version () {
 
 # ====== Initialise i18n ====================================================
 export TEXTDOMAIN="example-script1"
-[[ "@CMAKE_INSTALL_FULL_DATADIR@" != @* ]] && export TEXTDOMAINDIR="@CMAKE_INSTALL_FULL_DATADIR@/locale"
+if [ -z "${TEXTDOMAINDIR:-}" ] && [[ "@CMAKE_INSTALL_FULL_DATADIR@" != @* ]] ; then
+   export TEXTDOMAINDIR="@CMAKE_INSTALL_FULL_DATADIR@/locale"
+fi
 
-# shellcheck disable=SC1091
-. gettext.sh
+GETTEXT_SH="$(PATH="${PATH}:/opt/homebrew/opt/gettext/bin:/usr/local/opt/gettext/bin" command -v gettext.sh || true)"
+if [ -n "${GETTEXT_SH}" ] ; then
+   # shellcheck disable=SC1090
+   . "${GETTEXT_SH}"
+else
+   gettext () {
+      printf '%s' "$1"
+   }
+   eval_gettext () {
+      local rest="$1"
+      local out=""
+      local match varName
+      while [[ "${rest}" =~ \$\{([A-Za-z_][A-Za-z0-9_]*)\} ]] ; do
+         match="${BASH_REMATCH[0]}"
+         varName="${BASH_REMATCH[1]}"
+         out+="${rest%%"${match}"*}${!varName:-}"
+         rest="${rest#*"${match}"}"
+      done
+      printf '%s' "${out}${rest}"
+   }
+fi
 
 
 # ====== Handle arguments ===================================================
 if (( BASH_VERSINFO[0] < 4 )) || (( (BASH_VERSINFO[0] == 4) && (BASH_VERSINFO[1] < 4) )) ; then
+   # TRANSLATORS: Error message when the running Bash version is older than 4.4.
    gettext >&2 "ERROR: Bash 4.4 or higher is required!"
    echo >&2
    exit 1
 fi
+
 UNAME="$(uname)"
 case "${UNAME}" in
    FreeBSD)
@@ -68,21 +133,25 @@ case "${UNAME}" in
       GETOPT="$(PATH="/usr/gnu/bin:${PATH}" command -v getopt || true)"
       ;;
    Darwin)
-      GETOPT="$(env PATH="/opt/homebrew/opt/gnu-getopt/bin:${PATH}" command -v getopt || true)"
+      GETOPT="$(env PATH="/opt/homebrew/opt/gnu-getopt/bin:/usr/local/opt/gnu-getopt/bin:/opt/local/bin:${PATH}" command -v getopt || true)"
       ;;
    *)
       GETOPT="$(command -v getopt || true)"
       ;;
 esac
-if "${GETOPT}" -T >/dev/null 2>&1 || [[ $? -ne 4 ]]; then
+getoptStatus=0
+if [ -n "${GETOPT}" ] ; then
+   "${GETOPT}" -T >/dev/null 2>&1 || getoptStatus=$?
+fi
+if [ -z "${GETOPT}" ] || [ "${getoptStatus}" -ne 4 ] ; then
+   # TRANSLATORS: Error message when enhanced/GNU getopt is not available.
    gettext >&2 "ERROR: Enhanced/GNU getopt is required!"
    echo >&2
    exit 1
 fi
-options="$(${GETOPT} -o c:hv --long count:,help,version -a -- "$@")"
-# shellcheck disable=SC2181
-if [[ $? -ne 0 ]]; then
-   usage 1
+
+if ! options="$("${GETOPT}" -o c:hv --long count:,help,version -a -- "$@")" ; then
+   usage "$0" 1
 fi
 eval set -- "${options}"
 
@@ -92,14 +161,17 @@ while [ $# -gt 0 ] ; do
       -c | --count)
          count="$2"
          if [[ ! "${count}" =~ ^[0-9]+$ ]] ; then
+            # TRANSLATORS: Error message for an invalid -c/--count parameter value:
+            # ${count} = invalid value supplied on the command line.
             eval_gettext >&2 "ERROR: Invalid value \${count} for -c|--count parameter!"
             echo >&2
             exit 1
          fi
+         count=$((10#${count}))
          shift
          ;;
       -h | --help)
-         usage 0
+         usage "$0" 0
          ;;
       -v | --version)
          version
@@ -113,17 +185,18 @@ while [ $# -gt 0 ] ; do
          echo >&2 "INTERNAL ERROR: Unhandled option $1!"
          exit 1
          ;;
-  esac
-  shift
+   esac
+   shift
 done
 if [ $# -ne 0 ] ; then
-   usage 1
+   usage "$0" 1
 fi
 
 
-#  ====== Hello World! ======================================================
+# ====== Hello World! =======================================================
 i=0
-while [ $i -lt "${count}" ] ; do
+while [ "${i}" -lt "${count}" ] ; do
+   # TRANSLATORS: Example greeting/test message printed to standard output.
    gettext "This is a test!"
    echo ""
    i=$((i + 1))
