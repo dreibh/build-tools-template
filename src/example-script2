@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Build Tool Template Example Script
+# Build Tools Template Example Script
 # Copyright (C) 2024-2027 by Thomas Dreibholz
 #
 # This program is free software: you can redistribute it and/or modify
@@ -17,15 +17,110 @@
 #
 # Contact: thomas.dreibholz@gmail.com
 
+import getopt
 import gettext
+import locale
+import os
+import sys
+
+
+# ###### Version ############################################################
+def version() -> None:
+   print('example-script2 @BUILD_MAJOR@.@BUILD_MINOR@.@BUILD_PATCH@')
+   sys.exit(0)
+
+
+# ------ BEGIN-OF-USAGE-BLOCK ------
+# ###### Usage ##############################################################
+def usage(program : str, exitCode : int = 0) -> None:
+   header = '\x1b[4m'
+   cmd    = '\x1b[1m'
+   opt    = '\x1b[1m'
+   arg    = '\x1b[4m'
+   syn    = '\x1b[1m'
+   reset  = '\x1b[0m'
+
+   progname = os.path.basename(program)
+   stem, _  = os.path.splitext(progname)
+   manpage  = f'{cmd}{stem if stem else progname}{reset}'
+
+   # TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+   rtl = (gettext.gettext('LTR') == 'RTL')
+   lrm = '\u200e' if rtl else ''
+   rlm = '\u200f' if rtl else ''
+   homepage   = f'{lrm}[\x1b[1m\x1b]8;;@PROJECT_HOMEPAGE_URL@\a@PROJECT_HOMEPAGE_URL@\a\x1b]8;;\a\x1b[0m]{rlm}'
+   repository = f'{lrm}[\x1b[1m\x1b]8;;@PROJECT_SOURCE_URL@\a@PROJECT_SOURCE_URL@\a\x1b]8;;\a\x1b[0m]{rlm}'
+
+   out = sys.stdout if (exitCode == 0) else sys.stderr
+   # TRANSLATORS: Command-line syntax message prefix:
+   # "Usage: <program> [options]".
+   usageHeader = gettext.gettext('Usage:')
+   out.write(
+      f'{header}{usageHeader}{reset}\n'
+      f'{cmd}{program}{reset}\n'
+      f'{cmd}{program}{reset}\n'
+      f'\t{syn}[{reset}{opt}-h{reset} {syn}|{reset} {opt}--help{reset}{syn}]{reset}\n'
+      f'{cmd}{program}{reset}\n'
+      f'\t{syn}[{reset}{opt}-v{reset} {syn}|{reset} {opt}--version{reset}{syn}]{reset}\n'
+      '\n'
+   )
+   # TRANSLATORS: Informational message at the end of usage:
+   # {0} = manpage name, {1} = documentation URL, {2} = repository URL
+   out.write(
+      gettext.gettext(
+         'For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM.'
+      ).format(manpage, homepage, repository) + '\n'
+   )
+   sys.exit(exitCode)
+# ------ END-OF-USAGE-BLOCK ------
 
 
 # ###### Main program #######################################################
+def main() -> int:
+   # ====== Initialise locale and i18n support ==============================
+   try:
+      locale.setlocale(locale.LC_ALL, '')
+   except locale.Error:
+      try:
+         locale.setlocale(locale.LC_ALL, 'C.UTF-8')
+      except locale.Error:
+         pass
 
-# ====== Initialise i18n ====================================================
-gettext.textdomain('example-script2')
-if '@CMAKE_INSTALL_FULL_DATADIR@'[0:1] != '@':
-   gettext.bindtextdomain('example-script2', '@CMAKE_INSTALL_FULL_DATADIR@/locale')
+   textdomaindir = os.environ.get('TEXTDOMAINDIR')
+   cmakeDataDir  = '@CMAKE_INSTALL_FULL_DATADIR@'
+   if (textdomaindir is not None) and (len(textdomaindir) > 0):
+      gettext.bindtextdomain('example-script2', textdomaindir)
+   elif not cmakeDataDir.startswith('@'):
+      gettext.bindtextdomain('example-script2', f'{cmakeDataDir}/locale')
+   gettext.textdomain('example-script2')
 
-#  ====== Hello World! ======================================================
-print(gettext.gettext('This is a test!'))
+   # ====== Handle arguments ================================================
+   try:
+      opts, args = getopt.getopt(sys.argv[1:], 'hv', ['help', 'version'])
+   except getopt.GetoptError as err:
+      sys.stderr.write(f'{err}\n')
+      usage(sys.argv[0], 1)
+      return 1
+
+   for opt, _ in opts:
+      if opt in ('-h', '--help'):
+         usage(sys.argv[0], 0)
+      elif opt in ('-v', '--version'):
+         version()
+
+   if len(args) > 0:
+      # TRANSLATORS: Error message when an unexpected command-line argument is given:
+      # {0} = unexpected command-line argument.
+      sys.stderr.write(
+         gettext.gettext('ERROR: Unexpected argument: {0}!').format(args[0]) + '\n'
+      )
+      usage(sys.argv[0], 1)
+
+   # ====== Hello World! ====================================================
+   # TRANSLATORS: Example greeting/test message printed to standard output.
+   print(gettext.gettext('This is a test!'))
+   return 0
+
+
+if __name__ == '__main__':
+   sys.exit(main())
