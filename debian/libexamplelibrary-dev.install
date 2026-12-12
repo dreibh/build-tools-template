@@ -1,3 +1,4 @@
 usr/include/example/example-library.h
-usr/lib/${DEB_HOST_MULTIARCH}/libexamplelibrary*.so
+usr/lib/${DEB_HOST_MULTIARCH}/libexamplelibrary.so
 usr/lib/${DEB_HOST_MULTIARCH}/libexamplelibrary.a
+usr/lib/${DEB_HOST_MULTIARCH}/pkgconfig/libexamplelibrary.pc

@@ -1,42 +1,59 @@
 Name: td-build-tools-template
 Version: 0.1.5~alpha1
 Release: 1
-Summary: Build tools example
+Summary: Build-Tools template metapackage
 Group: Applications/System
 License: GPL-3.0-or-later
-URL: https://www.nntb.no/~dreibh/td-build-tools-template/
-Source: https://www.nntb.no/~dreibh/td-build-tools-template/download/%{name}-%{version}.tar.xz
+URL: https://www.nntb.no/~dreibh/build-tools-template/
+Source: https://www.nntb.no/~dreibh/build-tools-template/download/%{name}-%{version}.tar.xz
 
 AutoReqProv: on
 BuildRequires: cmake
 BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: gettext
+BuildRequires: pkgconfig
 
 Requires: %{name}-libexamplelibrary = %{version}-%{release}
 Requires: %{name}-example-programs = %{version}-%{release}
 Requires: %{name}-example-scripts = %{version}-%{release}
-
+Recommends: %{name}-libexamplelibrary-devel = %{version}-%{release}
 
 %description
-This is a simple example program to be build and packaged by Build Tool.
+This is a metapackage to install the simple example programs, scripts, and
+files built and packaged by Build-Tools.
+
 
 %prep
 %setup -q
+
 
 %build
 export CFLAGS="%{optflags} -ffat-lto-objects"
 export CXXFLAGS="%{optflags} -ffat-lto-objects"
 export LDFLAGS="%{build_ldflags}"
-%cmake -DCMAKE_INSTALL_PREFIX=/usr -DWITH_STATIC_LIBRARIES=ON -DWITH_SHARED_LIBRARIES=ON
+%cmake \
+   -DCMAKE_INSTALL_PREFIX=/usr \
+   -DWITH_STATIC_LIBRARIES=ON \
+   -DWITH_SHARED_LIBRARIES=ON \
+   -DWITH_I18N=ON \
+   -DWITH_LIBEXAMPLELIBRARY=ON \
+   -DWITH_EXAMPLE_PROGRAM1=ON \
+   -DWITH_EXAMPLE_PROGRAM2=ON \
+   -DWITH_EXAMPLE_SCRIPT1=ON \
+   -DWITH_EXAMPLE_SCRIPT2=ON \
+   -DWITH_EXAMPLES=ON
 %cmake_build
+
 
 %install
 %cmake_install
 %find_lang example-program1
 %find_lang example-program2
+cat example-program1.lang example-program2.lang >example-programs.lang
 %find_lang example-script1
 %find_lang example-script2
+cat example-script1.lang example-script2.lang >example-scripts.lang
 
 # ====== Apply shebang fix for scripts ======================================
 for directory in %{_bindir} ; do
@@ -48,27 +65,24 @@ for directory in %{_bindir} ; do
 done
 # ===========================================================================
 
-%files -f example-program1.lang -f example-program2.lang -f example-script1.lang -f example-script2.lang
+
+%files
 
 
 %package libexamplelibrary
 Summary: Example library
 Group: System Environment/Libraries
-Requires: %{name}-libexamplelibrary = %{version}-%{release}
 
 %description libexamplelibrary
-This is a simple example library to be build and packaged by
-Build Tool.
-The example library is provided by this package.
+This is a simple example library to be built and packaged by Build-Tools.
+This package provides the shared runtime library.
 
 %files libexamplelibrary
 %{_libdir}/libexamplelibrary.so.*
 
-%post libexamplelibrary
-ldconfig
+%post libexamplelibrary -p /sbin/ldconfig
 
-%postun libexamplelibrary
-ldconfig
+%postun libexamplelibrary -p /sbin/ldconfig
 
 
 %package libexamplelibrary-devel
@@ -77,53 +91,57 @@ Group: Development/Libraries
 Requires: %{name}-libexamplelibrary = %{version}-%{release}
 
 %description libexamplelibrary-devel
-This is a simple example library to be build and packaged by
-Build Tool.
-This package provides header files for the library.
+This is a simple example library to be built and packaged by Build-Tools.
+This package provides the header files, static library, and pkg-config
+metadata for the library.
 
 %files libexamplelibrary-devel
 %dir %attr(0755, root, root) %{_includedir}/example
 %{_includedir}/example/example-library.h
-%{_libdir}/libexamplelibrary*.so
+%{_libdir}/libexamplelibrary.so
 %{_libdir}/libexamplelibrary.a
+%{_libdir}/pkgconfig/libexamplelibrary.pc
 
 
 %package example-programs
-Summary: Example library
+Summary: Build-Tools example programs
+Group: Applications/System
 Requires: %{name}-libexamplelibrary = %{version}-%{release}
 
 %description example-programs
-These are simple example programs and files to be build and packaged by
-Build Tool.
+These are simple example programs and files to be built and packaged by
+Build-Tools.
 
-%files example-programs
+%files example-programs -f example-programs.lang
 %{_bindir}/example-program1
 %{_bindir}/example-program2
 %{_datadir}/bash-completion/completions/example-program1
 %{_datadir}/bash-completion/completions/example-program2
-%{_mandir}/man1/example-program1.1.gz
-%{_mandir}/man1/example-program2.1.gz
+%{_mandir}/man1/example-program1.1*
+%{_mandir}/man1/example-program2.1*
 %dir %attr(0755, root, root) %{_datadir}/doc/build-tools-template
 %dir %attr(0755, root, root) %{_datadir}/doc/build-tools-template/examples
 %{_datadir}/doc/build-tools-template/examples/example-file1.txt
 
 
 %package example-scripts
-Summary: Example library
+Summary: Build-Tools example scripts
+Group: Applications/System
 BuildArch: noarch
 Requires: gettext-runtime
-Requires: %{name}-libexamplelibrary = %{version}-%{release}
+Requires: python3
 
 %description example-scripts
-These are simple example scripts and files to be build and packaged by
-Build Tool.
+These are simple example scripts and files to be built and packaged by
+Build-Tools.
 
-%files example-scripts
+%files example-scripts -f example-scripts.lang
 %{_bindir}/example-script1
-%{_datadir}/bash-completion/completions/example-script1
 %{_bindir}/example-script2
-%{_mandir}/man1/example-script1.1.gz
-%{_mandir}/man1/example-script2.1.gz
+%{_datadir}/bash-completion/completions/example-script1
+%{_datadir}/bash-completion/completions/example-script2
+%{_mandir}/man1/example-script1.1*
+%{_mandir}/man1/example-script2.1*
 %dir %attr(0755, root, root) %{_datadir}/doc/build-tools-template
 %dir %attr(0755, root, root) %{_datadir}/doc/build-tools-template/examples
 %{_datadir}/doc/build-tools-template/examples/example-file2.jpeg

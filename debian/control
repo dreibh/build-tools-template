@@ -1,11 +1,15 @@
 Source: td-build-tools-template
 Section: utils
+Priority: optional
 Maintainer: Thomas Dreibholz <thomas.dreibholz@gmail.com>
 Homepage: https://www.nntb.no/~dreibh/build-tools-template/
+Vcs-Browser: https://github.com/dreibh/build-tools-template
+Vcs-Git: https://github.com/dreibh/build-tools-template.git
 Build-Depends: cmake,
                debhelper-compat (= 13),
                gettext
 Standards-Version: 4.7.4
+Rules-Requires-Root: no
 
 Package: libexamplelibrary0
 Section: libs
@@ -14,10 +18,10 @@ Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends}
 Description: Example library
- This is a simple example library to be build and packaged by
- Build Tool.
+ This is a simple example library to be built and packaged by
+ Build-Tools.
  .
- The example library is provided by this package.
+ This package provides the shared runtime library.
 
 Package: libexamplelibrary-dev
 Section: libdevel
@@ -26,32 +30,37 @@ Multi-Arch: same
 Depends: libexamplelibrary0 (= ${binary:Version}),
          ${misc:Depends}
 Description: Development files for example library
- This is a simple example library to be build and packaged by
- Build Tool.
+ This is a simple example library to be built and packaged by
+ Build-Tools.
  .
- This package provides header files for the library.
+ This package provides the header files, static library, and
+ pkg-config metadata for the library.
 
 Package: td-build-tools-example-programs
 Architecture: any
 Depends: libexamplelibrary0 (= ${binary:Version}),
          ${misc:Depends},
          ${shlibs:Depends}
-Description: Build tools example programs
- These are simple example programs and files to be build and packaged by
- Build Tool.
+Description: Build-Tools example programs
+ These are simple example programs and files to be built and packaged by
+ Build-Tools.
 
 Package: td-build-tools-example-scripts
 Architecture: all
 Depends: gettext-base,
          python3,
          ${misc:Depends}
-Description: Build tools example scripts
- These are simple example scripts and files to be build and packaged by
- Build Tool.
+Description: Build-Tools example scripts
+ These are simple example scripts and files to be built and packaged by
+ Build-Tools.
 
 Package: td-build-tools-template
+Section: metapackages
 Architecture: all
-Depends: ${misc:Depends}
-Description: Build tools template metapackage
+Depends: td-build-tools-example-programs (>= ${source:Version}),
+         td-build-tools-example-scripts (= ${source:Version}),
+         ${misc:Depends}
+Recommends: libexamplelibrary-dev (>= ${source:Version})
+Description: Build-Tools template metapackage
  This is a metapackage to install the simple example programs,
- scripts, and files packaged by Build Tool.
+ scripts, and files packaged by Build-Tools.
