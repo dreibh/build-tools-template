@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # kate: syntax Bash;
 #
-# Build Tool Template Example Program
+# Build Tools Template Example Program
 # Copyright (C) 2024-2027 by Thomas Dreibholz
 #
 # This program is free software: you can redistribute it and/or modify
@@ -21,20 +21,24 @@
 
 
 # ###### Bash completion for example-program2 ###############################
-_example_program1()
+_example_program2()
 {
    # Based on: https://www.benningtons.net/index.php/bash-completion/
    local cur prev words cword
    if type -t _comp_initialize >/dev/null ; then
-      _comp_initialize -n = || return
+      _comp_initialize -n = || return 0
    elif type -t _init_completion >/dev/null ; then
-      _init_completion -n = || return
+      _init_completion -n = || return 0
    else
       # Manual initialization for older bash completion versions:
       COMPREPLY=()
-      cur="${COMP_WORDS[COMP_CWORD]}"
+      cur="${COMP_WORDS[COMP_CWORD]:-}"
       # shellcheck disable=SC2034
-      prev="${COMP_WORDS[COMP_CWORD-1]}"
+      if (( COMP_CWORD > 0 )) ; then
+         prev="${COMP_WORDS[COMP_CWORD-1]:-}"
+      else
+         prev=""
+      fi
       words=( "${COMP_WORDS[@]}" )
       cword="${COMP_CWORD}"
    fi
@@ -51,16 +55,19 @@ _example_program1()
    local i
    for (( i = 1; i < cword; i++ )) ; do
       case "${words[i]}" in
-         -- | -h | --help | -v | --version)
+         -- | -h | --help | -v | --version | -[!-]*[hv]*)
             return 0
             ;;
       esac
    done
 
    # ====== Option switches =================================================
-   mapfile -t COMPREPLY < <(compgen -W "${opts}" -- "${cur}")
+   if [[ "${cur}" == -* ]] ; then
+      mapfile -t COMPREPLY < <(compgen -W "${opts}" -- "${cur}")
+      return 0
+   fi
 
    return 0
 }
 
-complete -F _example_program1 example-program2
+complete -F _example_program2 example-program2
