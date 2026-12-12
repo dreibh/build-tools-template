@@ -181,6 +181,39 @@ ENDIF()
 
 
 #############################################################################
+#### CHECKS & LIBRARIES                                                  ####
+#############################################################################
+
+CHECK_C_SOURCE_COMPILES("
+#include <stddef.h>
+int main(void) {
+   void *ptr = nullptr;
+   (void)ptr;
+   return 0;
+}
+" HAVE_C23_NULLPTR)
+IF (HAVE_C23_NULLPTR)
+   ADD_DEFINITIONS(-DHAVE_C23_NULLPTR)
+ENDIF()
+
+# ====== Windows: libgetopt =================================================
+IF (WIN32 AND (WITH_EXAMPLE_PROGRAM1 OR WITH_EXAMPLE_PROGRAM2))
+   FIND_PATH(GETOPT_INCLUDE_DIR NAMES getopt.h)
+   FIND_LIBRARY(GETOPT_LIBRARY NAMES getopt libgetopt)
+   IF ((GETOPT_LIBRARY) AND (GETOPT_INCLUDE_DIR))
+      ADD_DEFINITIONS(-DHAVE_LIBGETOPT)
+      MESSAGE(STATUS "Getopt library found:")
+      MESSAGE(STATUS " GETOPT_LIBRARY:     ${GETOPT_LIBRARY}")
+      MESSAGE(STATUS " GETOPT_INCLUDE_DIR: ${GETOPT_INCLUDE_DIR}")
+   ELSE()
+      MESSAGE(FATAL_ERROR
+              "Cannot find Getopt library! Try:\n"
+              " * Windows: vcpkg install getopt:x64-windows")
+   ENDIF()
+ENDIF()
+
+
+#############################################################################
 #### INTERNATIONALISATION (I18N)                                         ####
 #############################################################################
 

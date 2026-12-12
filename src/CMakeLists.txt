@@ -24,6 +24,7 @@
 CONFIGURE_FILE(
    "${CMAKE_CURRENT_SOURCE_DIR}/package-version.h.in"
    "${CMAKE_CURRENT_BINARY_DIR}/package-version.h"
+   @ONLY
 )
 INCLUDE_DIRECTORIES(${CMAKE_CURRENT_BINARY_DIR})
 
@@ -112,6 +113,15 @@ ENDIF()
 # ====== Example Program 1 ==================================================
 IF (WITH_EXAMPLE_PROGRAM1)
    ADD_EXECUTABLE(example-program1 example-program1.c)
+   IF (NOT MSVC)
+      TARGET_COMPILE_OPTIONS(example-program1 PRIVATE -Wall -Wextra -Wpedantic)
+   ELSE()
+      TARGET_COMPILE_OPTIONS(example-program1 PRIVATE /W4)
+   ENDIF()
+   IF (WIN32)
+      TARGET_INCLUDE_DIRECTORIES(example-program1 PRIVATE ${GETOPT_INCLUDE_DIR})
+      TARGET_LINK_LIBRARIES(example-program1 ${GETOPT_LIBRARY})
+   ENDIF()
    IF (WITH_I18N)
       IF (Intl_INCLUDE_DIRS)
          TARGET_INCLUDE_DIRECTORIES(example-program1 PRIVATE ${Intl_INCLUDE_DIRS})
@@ -131,6 +141,15 @@ ENDIF()
 IF (WITH_EXAMPLE_PROGRAM2)
    ADD_EXECUTABLE(example-program2 example-program2.cc)
    TARGET_LINK_LIBRARIES(example-program2 libexamplelibrary-${libraryType})
+   IF (NOT MSVC)
+      TARGET_COMPILE_OPTIONS(example-program2 PRIVATE -Wall -Wextra -Wpedantic)
+   ELSE()
+      TARGET_COMPILE_OPTIONS(example-program2 PRIVATE /W4)
+   ENDIF()
+   IF (WIN32)
+      TARGET_INCLUDE_DIRECTORIES(example-program2 PRIVATE ${GETOPT_INCLUDE_DIR})
+      TARGET_LINK_LIBRARIES(example-program2 ${GETOPT_LIBRARY})
+   ENDIF()
    IF (WITH_I18N)
       IF (Intl_INCLUDE_DIRS)
          TARGET_INCLUDE_DIRECTORIES(example-program2 PRIVATE ${Intl_INCLUDE_DIRS})
@@ -149,7 +168,8 @@ ENDIF()
 # ====== Example Script 1 ===================================================
 IF (WITH_EXAMPLE_SCRIPT1)
    CONFIGURE_FILE(example-script1 example-script1.versioned @ONLY)
-   SET_PROPERTY(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES example-script1.versioned)
+   SET_PROPERTY(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
+                ${CMAKE_CURRENT_BINARY_DIR}/example-script1.versioned)
    INSTALL(PROGRAMS    ${CMAKE_CURRENT_BINARY_DIR}/example-script1.versioned
            DESTINATION ${CMAKE_INSTALL_BINDIR}
            RENAME      example-script1)
@@ -162,11 +182,15 @@ ENDIF()
 # ====== Example Script 2 ===================================================
 IF (WITH_EXAMPLE_SCRIPT2)
    CONFIGURE_FILE(example-script2 example-script2.versioned @ONLY)
-   SET_PROPERTY(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES example-script2.versioned)
+   SET_PROPERTY(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
+                ${CMAKE_CURRENT_BINARY_DIR}/example-script2.versioned)
    INSTALL(PROGRAMS    ${CMAKE_CURRENT_BINARY_DIR}/example-script2.versioned
            DESTINATION ${CMAKE_INSTALL_BINDIR}
            RENAME      example-script2)
    INSTALL(FILES       example-script2.1 DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
+   INSTALL(FILES       example-script2.bash-completion
+           DESTINATION ${CMAKE_INSTALL_DATADIR}/bash-completion/completions
+           RENAME      example-script2)
 ENDIF()
 
 
