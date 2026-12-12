@@ -1,5 +1,7 @@
 # shellcheck shell=bash
-# Build Tool Template Example Program
+# kate: syntax Bash;
+#
+# Build Tools Template Example Program
 # Copyright (C) 2024-2027 by Thomas Dreibholz
 #
 # This program is free software: you can redistribute it and/or modify
@@ -23,21 +25,40 @@ _example_program1()
 {
    # Based on: https://www.benningtons.net/index.php/bash-completion/
    local cur prev words cword
-   if type -t _comp_initialize >/dev/null; then
-      _comp_initialize || return
-   elif type -t _init_completion >/dev/null; then
-      _init_completion || return
+   if type -t _comp_initialize >/dev/null ; then
+      _comp_initialize -n = || return
+   elif type -t _init_completion >/dev/null ; then
+      _init_completion -n = || return
    else
       # Manual initialization for older bash completion versions:
       COMPREPLY=()
       cur="${COMP_WORDS[COMP_CWORD]}"
+      # shellcheck disable=SC2034
       prev="${COMP_WORDS[COMP_CWORD-1]}"
-      words="${COMP_WORDS}"
+      words=( "${COMP_WORDS[@]}" )
       cword="${COMP_CWORD}"
    fi
 
-   local opts="-v --version"
-   mapfile -t COMPREPLY < <(compgen -W "${opts}" -- "${cur}" )
+   # ====== All options =====================================================
+   local opts="
+-h
+--help
+-v
+--version
+"
+
+   # ====== Check for terminal help/version flags or "--" ===================
+   local i
+   for (( i = 1; i < cword; i++ )) ; do
+      case "${words[i]}" in
+         -- | -h | --help | -v | --version)
+            return 0
+            ;;
+      esac
+   done
+
+   # ====== Option switches =================================================
+   mapfile -t COMPREPLY < <(compgen -W "${opts}" -- "${cur}")
 
    return 0
 }

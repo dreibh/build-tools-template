@@ -1,4 +1,4 @@
-.\" Build Tool Example Program
+.\" Build Tools Template Example Program
 .\" Copyright (C) 2024-2027 by Thomas Dreibholz
 .\"
 .\" This program is free software: you can redistribute it and/or modify
@@ -17,48 +17,70 @@
 .\" Contact: thomas.dreibholz@gmail.com
 .\"
 .\" ###### Setup ############################################################
-.Dd July 28, 2026
-.Dt example-program1 1
-.Os example-program1
+.Dd December 12, 2026
+.Dt EXAMPLE-PROGRAM1 1
+.Os
 .\" ###### Name #############################################################
 .Sh NAME
 .Nm example-program1
-.Nd An example program
+.Nd simple C example program with gettext internationalization
 .\" ###### Synopsis #########################################################
 .Sh SYNOPSIS
 .Nm example-program1
-.Op Fl Fl version | Fl v
+.Nm example-program1
+.Op Fl h | Fl -help
+.Nm example-program1
+.Op Fl v | Fl -version
 .\" ###### Description ######################################################
 .Sh DESCRIPTION
-This is a simple example program, written in C.
-It supports i18n with gettext.
-.Pp
-.\" ###### Arguments ########################################################
-.Sh ARGUMENTS
-The following options are available:
-.Bl -tag -width indent
-.It Fl Fl version | Fl v
-Just prints package version and exists.
+.Nm
+is a simple example program written in C demonstrating GNU
+.Xr gettext 1
+internationalization and Build-Tools packaging integration.
+.\" ###### Options ##########################################################
+.Sh OPTIONS
+The following options are supported:
+.Bl -tag -width 4n
+.It Fl h , Fl -help
+Print command-line usage information and exit.
+.It Fl v , Fl -version
+Print the program version and exit.
 .El
+.\" ###### Exit status ######################################################
+.Sh EXIT STATUS
+The
+.Nm
+program exits with 0 on success, and >0 in case of an error.
 .\" ###### Examples #########################################################
 .Sh EXAMPLES
-.Bl -tag -width indent
-.It example-program1
-.It LC_ALL=de_DE.UTF-8 example-program1
-.It LC_ALL=nb_NO.UTF-8 example-program1
-.It example-program1 --version
-.It example-program1 -v
-.El
+Run
+.Nm
+in the active locale:
+.Pp
+.Dl $ example-program1
+.Pp
+Run
+.Nm
+under German or Norwegian Bokm\(oal locales:
+.Pp
+.Dl $ LC_ALL=de_DE.UTF-8 example-program1
+.Dl $ LC_ALL=nb_NO.UTF-8 example-program1
+.Pp
+Display command-line usage or program version:
+.Pp
+.Dl $ example-program1 --help
+.Dl $ example-program1 --version
 .\" ###### See also #########################################################
 .Sh SEE ALSO
 .Xr example-program2 1 ,
 .Xr example-script1 1 ,
-.Xr example-script2 1
+.Xr example-script2 1 ,
+.Xr gettext 1
 .\" ###### Notes ############################################################
 .Sh NOTES
-This program is part of Build\-Tools. The latest version of Build\-Tools can be found on the System\-Tools Homepage at
-.Lk https://www.nntb.no/\(tidreibh/build\-tools/ "Build\-Tools Homepage" .
+This program is part of Build-Tools-Template.
+The latest version of Build-Tools-Template can be found at the
+.Lk https://www.nntb.no/\(tidreibh/build-tools-template/ "Build-Tools-Template Homepage" .
 .\" ###### Authors ##########################################################
 .Sh AUTHORS
-Thomas Dreibholz,
-.Lk https://www.nntb.no/\(tidreibh "Homepage"
+.An Thomas Dreibholz Aq Mt thomas.dreibholz@gmail.com
