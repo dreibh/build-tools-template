@@ -1,0 +1,11 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+
+Name: libexamplelibrary
+Description: Example C++ library from Build-Tools-Template
+Version: @PROJECT_VERSION@
+
+Libs: -L${libdir} -lexamplelibrary
+Cflags: -I${includedir} -I${includedir}/example

@@ -16,10 +16,7 @@
 #
 # Contact: thomas.dreibholz@gmail.com
 
-CMAKE_MINIMUM_REQUIRED(VERSION 3.10)
-PROJECT(td-build-tools-template)
-ENABLE_LANGUAGE(CXX)
-
+CMAKE_MINIMUM_REQUIRED(VERSION 3.12)
 SET(BUILD_MAJOR "0")
 SET(BUILD_MINOR "1")
 SET(BUILD_PATCH "5~alpha1")
@@ -28,7 +25,7 @@ STRING(REGEX MATCH "^[0-9]+(\\.[0-9]+)?(\\.[0-9]+)?(\\.[0-9]+)?" CMAKE_COMPAT_VE
 PROJECT(td-build-tools-template
         VERSION      "${CMAKE_COMPAT_VERSION}"
         LANGUAGES    C CXX
-        HOMEPAGE_URL "https://www.nntb.no/~dreibh/build-tools-template")
+        HOMEPAGE_URL "https://www.nntb.no/~dreibh/build-tools")
 SET(PROJECT_SOURCE_URL     "https://github.com/dreibh/build-tools-template")
 SET(PROJECT_BUGTRACKER_URL "https://github.com/dreibh/build-tools-template/issues")
 SET(PROJECT_COPYRIGHT      "Copyright (C) 2024-2027 by Thomas Dreibholz")
@@ -65,7 +62,7 @@ SET(CPACK_SOURCE_PACKAGE_FILE_NAME
     "${CMAKE_PROJECT_NAME}-${BUILD_MAJOR}.${BUILD_MINOR}.${BUILD_PATCH}")
 SET(CPACK_SOURCE_IGNORE_FILES "\\\\.git;\\\\.swp$;~$;\\\\.\\\\#;/\\\\#")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/${CMAKE_PROJECT_NAME}[_-]")
-LIST(APPEND CPACK_SOURCE_IGNORE_FILES "\\\\.make$|\\\\.log$")
+LIST(APPEND CPACK_SOURCE_IGNORE_FILES "\\\\.make$|\\\\.log$|\\\\.pc$|\\\\.versioned$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/CMakeCache\\\\.txt$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/(CMakeFiles|CMakeScripts|_CPack_Packages)/")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/LC_MESSAGES/|\\\\.pot$|\\\\.merged\\\\.po$|\\\\.g?mo$")
@@ -76,6 +73,7 @@ LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/(cmake_install|CTestTestfile)\\\\.cmake$
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/[^/]*\\\\.cmake$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/DartConfiguration\\\\.tcl$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/Testing/")
+
 INCLUDE(CPack)
 
 ADD_CUSTOM_TARGET(dist COMMAND ${CMAKE_MAKE_PROGRAM} clean package_source)
@@ -85,7 +83,7 @@ ADD_CUSTOM_TARGET(dist COMMAND ${CMAKE_MAKE_PROGRAM} clean package_source)
 #### UNINSTALL                                                           ####
 #############################################################################
 
-IF(NOT TARGET uninstall)
+IF (NOT TARGET uninstall)
    CONFIGURE_FILE(
       "${CMAKE_CURRENT_SOURCE_DIR}/cmake/cmake-uninstall.cmake.in"
       "${CMAKE_CURRENT_BINARY_DIR}/cmake-uninstall.cmake"
@@ -106,18 +104,37 @@ ELSEIF (CMAKE_SYSTEM_NAME MATCHES "FreeBSD")
    MESSAGE(STATUS "${CMAKE_SYSTEM_NAME} supported")
 ELSEIF (CMAKE_SYSTEM_NAME MATCHES "NetBSD")
    MESSAGE(STATUS "${CMAKE_SYSTEM_NAME} supported")
-   IF(NOT DEFINED CMAKE_INSTALL_RPATH_USE_LINK_PATH)
+   IF (NOT DEFINED CMAKE_INSTALL_RPATH_USE_LINK_PATH)
       SET(CMAKE_INSTALL_RPATH_USE_LINK_PATH ON)
    ENDIF()
-   SET(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_FULL_LIBDIR}")
+   IF (NOT DEFINED CMAKE_INSTALL_RPATH)
+      SET(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_FULL_LIBDIR}")
+   ENDIF()
 ELSEIF (CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
    MESSAGE(STATUS "${CMAKE_SYSTEM_NAME} supported")
 ELSEIF (CMAKE_SYSTEM_NAME MATCHES "SunOS")
    MESSAGE(STATUS "${CMAKE_SYSTEM_NAME} supported")
+   IF (NOT DEFINED CMAKE_INSTALL_RPATH_USE_LINK_PATH)
+      SET(CMAKE_INSTALL_RPATH_USE_LINK_PATH ON)
+   ENDIF()
+   IF (NOT DEFINED CMAKE_INSTALL_RPATH)
+      SET(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_FULL_LIBDIR}")
+   ENDIF()
 ELSEIF (CMAKE_SYSTEM_NAME MATCHES "GNU")
    MESSAGE(STATUS "${CMAKE_SYSTEM_NAME} supported")
 ELSEIF (CMAKE_SYSTEM_NAME MATCHES "Darwin")
    MESSAGE(STATUS "${CMAKE_SYSTEM_NAME} supported")
+   IF (NOT DEFINED CMAKE_INSTALL_RPATH_USE_LINK_PATH)
+      SET(CMAKE_INSTALL_RPATH_USE_LINK_PATH ON)
+   ENDIF()
+   IF (NOT DEFINED CMAKE_INSTALL_RPATH)
+      SET(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_FULL_LIBDIR}")
+   ENDIF()
+ELSEIF (CMAKE_SYSTEM_NAME MATCHES "Windows")
+   MESSAGE(STATUS "${CMAKE_SYSTEM_NAME} supported")
+   IF (MSVC)
+      ADD_COMPILE_OPTIONS(/utf-8)
+   ENDIF()
 ELSE()
    MESSAGE(FATAL_ERROR "${CMAKE_SYSTEM_NAME} not supported (yet?)")
 ENDIF()
@@ -127,26 +144,30 @@ ENDIF()
 #### OPTIONS                                                             ####
 #############################################################################
 
-OPTION(WITH_I18N             "Build with Internationalization (i18n) support" ON)
+OPTION(WITH_STATIC_LIBRARIES  "Build static libraries"                         ON)
+OPTION(WITH_SHARED_LIBRARIES  "Build shared libraries"                         ON)
+OPTION(STATIC_BUILD           "Build statically-linked executables"            OFF)
 
-OPTION(WITH_STATIC_LIBRARIES "Build static libraries"                         OFF)
-OPTION(WITH_SHARED_LIBRARIES "Build shared libraries"                         ON)
-IF ((NOT WITH_STATIC_LIBRARIES) AND (NOT WITH_SHARED_LIBRARIES))
-   MESSAGE(FATAL_ERROR "Static (WITH_STATIC_LIBRARIES) or shared (WITH_SHARED_LIBRARIES) libraries must be enabled!")
+OPTION(WITH_I18N              "Build with Internationalization (i18n) support" ON)
+
+OPTION(WITH_EXAMPLE_PROGRAM1  "Include Example-Program 1"                      ON)
+OPTION(WITH_EXAMPLE_PROGRAM2  "Include Example-Program 2"                      ON)
+OPTION(WITH_EXAMPLE_SCRIPT1   "Include Example-Script 1"                       ON)
+OPTION(WITH_EXAMPLE_SCRIPT2   "Include Example-Script 2"                       ON)
+OPTION(WITH_EXAMPLES          "Include Examples"                               ON)
+
+OPTION(WITH_LIBEXAMPLELIBRARY "Build Example Library (libexamplelibrary)"      OFF)
+
+IF (WITH_EXAMPLE_PROGRAM2)
+   SET(WITH_LIBEXAMPLELIBRARY ON)
 ENDIF()
 
-OPTION(STATIC_BUILD "Build statically-linked executables" 0)
-IF (STATIC_BUILD)
-   IF (WITH_SHARED_LIBRARIES)
-      MESSAGE(FATAL_ERROR "STATIC_BUILD=ON cannot be used with WITH_SHARED_LIBRARIES=ON!")
+IF (WITH_LIBEXAMPLELIBRARY)
+   IF ((NOT WITH_STATIC_LIBRARIES) AND (NOT WITH_SHARED_LIBRARIES))
+      MESSAGE(FATAL_ERROR "Static (WITH_STATIC_LIBRARIES) or shared (WITH_SHARED_LIBRARIES) libraries must be enabled!")
    ENDIF()
-   MESSAGE("Building static executables")
-   SET(CMAKE_FIND_LIBRARY_SUFFIXES ".a")
-   SET(Boost_USE_STATIC_LIBS ON)
-   SET(CMAKE_EXE_LINKER_FLAGS "-static")
-ELSE()
-   IF (NOT WITH_SHARED_LIBRARIES)
-      MESSAGE(FATAL_ERROR "STATIC_BUILD=OFF cannot be used with WITH_SHARED_LIBRARIES=OFF!")
+   IF (STATIC_BUILD AND NOT WITH_STATIC_LIBRARIES)
+      MESSAGE(FATAL_ERROR "STATIC_BUILD requires WITH_STATIC_LIBRARIES!")
    ENDIF()
 ENDIF()
 
@@ -173,7 +194,8 @@ IF (WITH_I18N)
             " * NetBSD:        sudo pkgin -y install gettext\n"
             " * OpenBSD:       sudo pkg_add gettext-runtime gettext-tools\n"
             " * Solaris:       sudo pkg install gnu-gettext\n"
-            " * Apple:         brew install gettext")
+            " * Apple:         brew install gettext\n"
+            " * Windows:       vcpkg install gettext[core,tools]:x64-windows\n")
    ENDIF()
 
    FIND_PROGRAM(XGETTEXT xgettext HINTS /usr/pkg/bin /usr/gnu/bin /opt/homebrew/opt/gettext/bin /usr/local/opt/gettext/bin)
@@ -218,7 +240,8 @@ IF (WITH_I18N)
               " * NetBSD:        sudo pkgin -y install gettext\n"
               " * OpenBSD:       sudo pkg_add gettext-runtime gettext-tools\n"
               " * Solaris:       sudo pkg install gnu-gettext\n"
-              " * Apple:         brew install gettext")
+              " * Apple:         brew install gettext\n"
+              " * Windows:       vcpkg install gettext[core,tools]:x64-windows\n")
    ENDIF()
 
    ADD_DEFINITIONS(-DENABLE_NLS)
@@ -229,5 +252,8 @@ ENDIF()
 #### SUBDIRECTORIES                                                      ####
 #############################################################################
 
-ADD_SUBDIRECTORY(po)
 ADD_SUBDIRECTORY(src)
+
+IF (WITH_I18N)
+   ADD_SUBDIRECTORY(po)
+ENDIF()
