@@ -1,5 +1,5 @@
 Name: td-build-tools-template
-Version: 0.1.5~alpha1
+Version: 0.2.0
 Release: 1
 Summary: Build-Tools template metapackage
 Group: Applications/System
@@ -148,6 +148,8 @@ Build-Tools.
 
 
 %changelog
+* Sat Dec 12 2026 Thomas Dreibholz <thomas.dreibholz@gmail.com> - 0.2.0-1
+- New upstream release.
 * Fri Jul 31 2026 Thomas Dreibholz <thomas.dreibholz@gmail.com> - 0.1.4-1
 - New upstream release.
 * Fri Jun 12 2026 Thomas Dreibholz <thomas.dreibholz@gmail.com> - 0.1.3-1

@@ -1,3 +1,117 @@
+commit 282b96beba8370adde1a9ba5cd06dcdcfa89fed2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 12 17:36:50 2026 +0100
+
+    Minor clean-ups.
+
+commit 1e9aa40897d4c59247130c3a249af530f04ba954
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 12 17:32:38 2026 +0100
+
+    Packaging updates.
+
+commit f49c910e95705fed9a06c243175ea1189a0c21e8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 12 17:32:24 2026 +0100
+
+    CMakeLists.txt improvements.
+
+commit 96e215aab21e1037b440f1ac0f5bbb6fb765d2d0
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 12 17:32:08 2026 +0100
+
+    Added missing shell completion.
+
+commit a7759373be8fcea9edee778a85284c2c958d569b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 12 17:24:17 2026 +0100
+
+    Improved example.
+
+commit 2ff3018eae95841533c6c12b4b4293c5a6f669e5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 12 17:24:10 2026 +0100
+
+    Improved example.
+
+commit ccbc708e040d2008600d34ee35c03de04065a454
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 12 14:07:01 2026 +0100
+
+    Improved examples.
+
+commit acad60405111f3a01770559c34c2e671b548dc78
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 12 13:40:33 2026 +0100
+
+    Improved example-program1.
+
+commit 959f82f23249e31b91653f3c1d56d904a3ec9085
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Dec 12 13:24:41 2026 +0100
+
+    Improved build scripts.
+
+commit 068354c2fba5a64aa7ca114daa58b1e4b3be37ae
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 11 12:48:42 2026 +0100
+
+    Header updates.
+
+commit 5efb36f0429e69f4153fb67907ac610a2f1cca5f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 11 12:22:48 2026 +0100
+
+    Updated CI scripts
+
+commit dcfb36f23ac04baf79b8c627e0043826e1c0d0f6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 11 11:26:24 2026 +0100
+
+    Some clean-ups and improvements.
+
+commit ee26362098e50974c881c72416d50ff796252aa5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 12:19:51 2026 +0100
+
+    Updated CI scripts
+
+commit 743c0b7f51ce6f9f23fe5b181fec2a769a802951
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 12:12:57 2026 +0100
+
+    Updated workflows.
+
+commit 8a7245e85262e550efd4a473ba9913744ca8f6e4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 12:00:51 2026 +0100
+
+    Upgraded examples to updated Build-Tools.
+
+commit a814faa02f17fd13adf12245445590998063569b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Sep 14 10:14:01 2026 +0200
+
+    Updated build helper script.
+
+commit ad7465e48635941a08aa7b7518e5aa240b554e70
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Sep 12 16:32:27 2026 +0100
+
+    Added GNU Hurd support.
+
+commit 595bacabdc563234fa8962fee5a6429ce4b03f0f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Sep 12 17:29:33 2026 +0200
+
+    Updated scripts.
+
+commit 4d20505c12fed55ef6db8d9f47c13b918b8b6c46
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Jul 31 12:49:52 2026 +0200
+
+    New release td-build-tools-template-0.1.4.
+
 commit 5a7f6f7ab013ab6f4afa21909fe2bfb633b956a4
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Tue Jul 28 14:52:44 2026 +0200
