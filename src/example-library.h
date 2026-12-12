@@ -1,4 +1,4 @@
-// Build Tool Example
+// Build Tools Template Example Library
 // Copyright (C) 2024-2027 by Thomas Dreibholz
 //
 // This program is free software: you can redistribute it and/or modify
@@ -16,13 +16,13 @@
 //
 // Contact: thomas.dreibholz@gmail.com
 
-#ifndef LIBRARY_H
-#define LIBRARY_H
+#ifndef EXAMPLE_LIBRARY_H
+#define EXAMPLE_LIBRARY_H
 
-#include <iostream>
+#include <ostream>
 
 void setColor(std::ostream& os, unsigned int r, unsigned int g, unsigned int b);
 void resetColor(std::ostream& os);
-void abortWithError(const char* message);
+[[ noreturn ]] void abortWithError(const char* message);
 
-#endif
+#endif // EXAMPLE_LIBRARY_H

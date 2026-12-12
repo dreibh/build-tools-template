@@ -25,10 +25,18 @@ STRING(REGEX MATCH "^[0-9]+(\\.[0-9]+)?(\\.[0-9]+)?(\\.[0-9]+)?" CMAKE_COMPAT_VE
 PROJECT(td-build-tools-template
         VERSION      "${CMAKE_COMPAT_VERSION}"
         LANGUAGES    C CXX
-        HOMEPAGE_URL "https://www.nntb.no/~dreibh/build-tools")
+        HOMEPAGE_URL "https://www.nntb.no/~dreibh/build-tools-template")
 SET(PROJECT_SOURCE_URL     "https://github.com/dreibh/build-tools-template")
 SET(PROJECT_BUGTRACKER_URL "https://github.com/dreibh/build-tools-template/issues")
 SET(PROJECT_COPYRIGHT      "Copyright (C) 2024-2027 by Thomas Dreibholz")
+
+SET(CMAKE_C_STANDARD            23)
+SET(CMAKE_C_STANDARD_REQUIRED   ON)
+SET(CMAKE_C_EXTENSIONS          OFF)
+
+SET(CMAKE_CXX_STANDARD          20)
+SET(CMAKE_CXX_STANDARD_REQUIRED ON)
+SET(CMAKE_CXX_EXTENSIONS        OFF)
 
 
 #############################################################################

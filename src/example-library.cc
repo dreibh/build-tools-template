@@ -1,4 +1,4 @@
-// Build Tool Example
+// Build Tools Template Example Library
 // Copyright (C) 2024-2027 by Thomas Dreibholz
 //
 // This program is free software: you can redistribute it and/or modify
@@ -16,30 +16,35 @@
 //
 // Contact: thomas.dreibholz@gmail.com
 
-#include <stdlib.h>
+#include "example-library.h"
 
-#include <iomanip>
+#include <cstdlib>
 #include <iostream>
 
 
 // ###### Set ANSI color in terminal ########################################
-void setColor(std::ostream& os, unsigned int r, unsigned int g, unsigned int b)
+void setColor(std::ostream&      os,
+              const unsigned int r,
+              const unsigned int g,
+              const unsigned int b)
 {
-   os << "\e[38;2;" << std::dec
+   const std::ios_base::fmtflags oldFlags = os.flags();
+   os << "\x1b[38;2;" << std::dec
       << r << ";" << g << ";" << b << "m";
+   os.flags(oldFlags);
 }
 
 
 // ###### Reset ANSI color in terminal ######################################
 void resetColor(std::ostream& os)
 {
-    os << "\e[0m";
+   os << "\x1b[0m";
 }
 
 
-// ###### Reset ANSI color in terminal ######################################
-void abortWithError(const char* message)
+// ###### Abort with error message ##########################################
+[[ noreturn ]] void abortWithError(const char* message)
 {
    std::cerr << message << "\n";
-   abort();
+   std::abort();
 }
