@@ -16,13 +16,12 @@
 #
 # Contact: thomas.dreibholz@gmail.com
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: \"td-build-tools-template\" \"0.0.0~alpha1\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/build-tools-template/issues\"\n"
-"POT-Creation-Date: 2026-06-11 11:03+0200\n"
-"PO-Revision-Date: 2024-10-13 18:35+0200\n"
+"Project-Id-Version: td-build-tools-template 0.1.5~alpha1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/build-tools-template/issues\n"
+"POT-Creation-Date: 2026-12-12 17:38+0100\n"
+"PO-Revision-Date: 2026-12-13 16:20+0100\n"
 "Last-Translator: Thomas Dreibholz <thomas.dreibholz@gmail.com>\n"
 "Language-Team:\n"
 "Language: de\n"
@@ -33,10 +32,32 @@ msgstr ""
 "X-Language: de\n"
 "X-Source-Language: en_GB\n"
 
-#: src/example-program1.c:45
+#. TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+#: src/example-program1.c:65
+msgid "LTR"
+msgstr "LTR"
+
+#. TRANSLATORS: Command-line syntax message prefix:
+#. "Usage: <program> [options]".
+#: src/example-program1.c:85
 msgid "Usage:"
 msgstr "Aufruf:"
 
-#: src/example-program1.c:51
+#. TRANSLATORS: Informational message at the end of usage:
+#. 1st %s = manpage name, 2nd %s = documentation URL, 3rd %s = repository URL
+#: src/example-program1.c:88
+#, c-format
+msgid "For further information, see the man page for %s, read the documentation at %s, examine the source code at %s, or consult your favourite LLM.\n"
+msgstr "Weitere Informationen finden Sie in der Handbuchseite zu %s, in der Dokumentation unter %s, im Quellcode unter %s oder bei Ihrem bevorzugten LLM.\n"
+
+#. TRANSLATORS: Error message when an unexpected command-line argument is given:
+#. %s = unexpected command-line argument.
+#: src/example-program1.c:147
+#, c-format
+msgid "ERROR: Unexpected argument: %s!\n"
+msgstr "FEHLER: Unerwartetes Argument: %s!\n"
+
+#. TRANSLATORS: Example greeting/test message printed to standard output.
+#: src/example-program1.c:152
 msgid "This is a test!"
 msgstr "Dies ist ein Test!"

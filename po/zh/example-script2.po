@@ -1,0 +1,63 @@
+# Build Tool Template Example Script
+# Copyright (C) 2024-2027 by Thomas Dreibholz
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact: thomas.dreibholz@gmail.com
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: td-build-tools-template 0.1.5~alpha1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/build-tools-template/issues\n"
+"POT-Creation-Date: 2026-12-12 17:38+0100\n"
+"PO-Revision-Date: 2026-12-13 16:43+0100\n"
+"Last-Translator: Thomas Dreibholz <thomas.dreibholz@gmail.com>\n"
+"Language-Team:\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: zh\n"
+"X-Source-Language: en_GB\n"
+
+#. TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+#: src/example-script2:48
+msgid "LTR"
+msgstr "LTR"
+
+#. TRANSLATORS: Command-line syntax message prefix:
+#. "Usage: <program> [options]".
+#: src/example-script2:57
+msgid "Usage:"
+msgstr "用法："
+
+#. TRANSLATORS: Informational message at the end of usage:
+#. {0} = manpage name, {1} = documentation URL, {2} = repository URL
+#: src/example-script2:71
+#, python-brace-format
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "如需更多信息，请参阅 {0} 的手册页，阅读位于 {1} 的文档，查看位于 {2} 的源代码，或咨询您喜爱的 LLM。"
+
+#. TRANSLATORS: Error message when an unexpected command-line argument is given:
+#. {0} = unexpected command-line argument.
+#: src/example-script2:115
+#, python-brace-format
+msgid "ERROR: Unexpected argument: {0}!"
+msgstr "错误：意外的参数：{0}！"
+
+#. TRANSLATORS: Example greeting/test message printed to standard output.
+#: src/example-script2:121
+msgid "This is a test!"
+msgstr "这是一个测试！"

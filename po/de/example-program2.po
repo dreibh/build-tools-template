@@ -16,13 +16,12 @@
 #
 # Contact: thomas.dreibholz@gmail.com
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: \"td-build-tools-template\" \"0.0.0~alpha1\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/build-tools-template/issues\"\n"
-"POT-Creation-Date: 2026-06-11 11:03+0200\n"
-"PO-Revision-Date: 2024-10-13 18:35+0200\n"
+"Project-Id-Version: td-build-tools-template 0.1.5~alpha1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/build-tools-template/issues\n"
+"POT-Creation-Date: 2026-12-12 17:38+0100\n"
+"PO-Revision-Date: 2026-12-13 16:20+0100\n"
 "Last-Translator: Thomas Dreibholz <thomas.dreibholz@gmail.com>\n"
 "Language-Team:\n"
 "Language: de\n"
@@ -33,22 +32,47 @@ msgstr ""
 "X-Language: de\n"
 "X-Source-Language: en_GB\n"
 
-#: src/example-program2.cc:45
+#. TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+#: src/example-program2.cc:71
+msgid "LTR"
+msgstr "LTR"
+
+#. TRANSLATORS: Command-line syntax message prefix:
+#. "Usage: <program> [options]".
+#: src/example-program2.cc:90
 msgid "Usage:"
 msgstr "Aufruf:"
 
-#: src/example-program2.cc:51
+#. TRANSLATORS: Informational message at the end of usage:
+#. {0} = manpage name, {1} = documentation URL, {2} = repository URL
+#: src/example-program2.cc:99
+#, no-c-format, c++-format
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "Weitere Informationen finden Sie in der Handbuchseite zu {0}, in der Dokumentation unter {1}, im Quellcode unter {2} oder bei Ihrem bevorzugten LLM."
+
+#. TRANSLATORS: Error message when an unexpected command-line argument is given:
+#. {0} = unexpected command-line argument.
+#: src/example-program2.cc:158
+#, no-c-format, c++-format
+msgid "ERROR: Unexpected argument: {0}!"
+msgstr "FEHLER: Unerwartetes Argument: {0}!"
+
+#. TRANSLATORS: Example greeting/test message printed to standard output.
+#: src/example-program2.cc:163
 msgid "This is a test!"
 msgstr "Dies ist ein Test!"
 
-#: src/example-program2.cc:57
+#. TRANSLATORS: Label for the red RGB color component (followed by a 2-digit hexadecimal value).
+#: src/example-program2.cc:169
 msgid "Red:"
 msgstr "Rot:"
 
-#: src/example-program2.cc:60
+#. TRANSLATORS: Label for the green RGB color component (followed by a 2-digit hexadecimal value).
+#: src/example-program2.cc:172
 msgid "Green:"
 msgstr "Grün:"
 
-#: src/example-program2.cc:65
+#. TRANSLATORS: Label for the blue RGB color component (followed by a 2-digit hexadecimal value).
+#: src/example-program2.cc:177
 msgid "Blue:"
 msgstr "Blau:"
