@@ -30,7 +30,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if !defined(HAVE_C23_NULLPTR) && (!defined(__STDC_VERSION__) || (__STDC_VERSION__ < 202311L))
+#if !defined(HAVE_C23_NULLPTR)
 #define nullptr NULL
 #endif
 
